@@ -1,14 +1,15 @@
+using KhacesCore.Content.System.Interfaces;
 using Microsoft.Xna.Framework;
+using MyHeroMod.content.Buffs.Fajin;
+using MyHeroMod.content.Buffs.Gearshift;
+using MyHeroMod.content.Quirks.OFA9th.Projectiles.SmashBarrage;
+using MyHeroMod.content.System;
+using MyHeroMod.content.System.Interfaces;
 using Terraria;
-using Terraria.ModLoader;
+using Terraria.Audio;
 using Terraria.DataStructures;
 using Terraria.ID;
-using Terraria.Audio;
-using MyHeroMod.content.System;
-using KhacesCore.Content.System.Interfaces;
-using MyHeroMod.content.System.Interfaces;
-using MyHeroMod.content.Buffs.Gearshift;
-using MyHeroMod.content.Buffs.Fajin;
+using Terraria.ModLoader;
 
 
 namespace MyHeroMod.content.Quirks.OFA9th
@@ -30,24 +31,36 @@ namespace MyHeroMod.content.Quirks.OFA9th
             }
         }
 
-        
+
         public override void ModifyDrawInfo(ref PlayerDrawSet drawInfo)
         {
-        if (Player.HasBuff(ModContent.BuffType<FaJinBuff>()))
-        {
-            drawInfo.colorArmorLegs = Color.Red;
+            if (Player.HasBuff(ModContent.BuffType<FaJinBuff>()))
+            {
+                drawInfo.colorArmorLegs = Color.Red;
+            }
+            if (Player.HasBuff(ModContent.BuffType<GearshiftBuff>()))
+            {
+                drawInfo.colorArmorBody = Color.LightBlue;
+                drawInfo.colorArmorHead = Color.LightBlue;
+                drawInfo.colorArmorLegs = Color.LightBlue;
+
+                Player.armorEffectDrawShadow = true;
+            }
+            if (Player.ownedProjectileCounts[ModContent.ProjectileType<PunchBarrageOraProj>()] > 0)
+            {
+                drawInfo.hideCompositeShoulders = true;
+                drawInfo.armGlowColor = Color.Transparent;
+            }
         }
-        if (Player.HasBuff(ModContent.BuffType<GearshiftBuff>()))
+
+        public override void HideDrawLayers(PlayerDrawSet drawInfo)
         {
-        
-        drawInfo.colorArmorBody = Color.LightBlue;
-        drawInfo.colorArmorHead = Color.LightBlue;
-        drawInfo.colorArmorLegs = Color.LightBlue;
-        
-        
-        Player.armorEffectDrawShadow = true; 
-        
-        }
+            if (Player.ownedProjectileCounts[ModContent.ProjectileType<PunchBarrageOraProj>()] > 0)
+            {
+                PlayerDrawLayers.ArmOverItem.Hide();
+                PlayerDrawLayers.OffhandAcc.Hide();
+                PlayerDrawLayers.HandOnAcc.Hide();
+            }
         }
     }
 }

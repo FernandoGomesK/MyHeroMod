@@ -10,6 +10,8 @@ using KhacesCore.Content.System.BaseProjectiles;
 using MyHeroMod.content.Projectiles;
 using MyHeroMod.content.System;
 using MyHeroMod.content.Quirks.OFA9th.Projectiles.DetroitSmash;
+using MyHeroMod.content.Quirks.OFA9th.Projectiles.SmashBarrage;
+using MyHeroMod.content.Quirks.OFA9th.Projectiles.DelawareSmash;
 
 namespace MyHeroMod.content.Quirks.OFA9th.Projectiles.Smash1000000
 { 
@@ -52,7 +54,7 @@ namespace MyHeroMod.content.Quirks.OFA9th.Projectiles.Smash1000000
 
            
                 int delawareDamage = 500; 
-                Projectile.NewProjectile(player.GetSource_FromThis(), BaseSpawnLocation, Velocity, ModContent.ProjectileType<BigDelawareSmashProj>(), delawareDamage, 15f, player.whoAmI);
+                Projectile.NewProjectile(player.GetSource_FromThis(), BaseSpawnLocation, Velocity, ModContent.ProjectileType<ChargedDelawareSmashProj>(), delawareDamage, 15f, player.whoAmI);
                 ImpactFrameSystem.ImpactTimer = 4; 
                
                 PunchCameraModifier shake = new PunchCameraModifier(player.Center, Main.rand.NextVector2CircularEdge(1f, 1f), 20f, 25f, 30, 1500f, "FullCowlingShake");

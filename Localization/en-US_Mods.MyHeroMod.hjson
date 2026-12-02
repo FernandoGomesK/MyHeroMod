@@ -1451,6 +1451,10 @@ Projectiles: {
 	ChargeDelawareProj.DisplayName: Charge Delaware Proj
 	ChargedDelawareSmashProj.DisplayName: Charged Delaware Smash Proj
 	PreciseDelawareSmashProj.DisplayName: Precise Delaware Smash Proj
+	PunchBarrageOraProj.DisplayName: Punch Barrage Ora Proj
+	SmashBarrageControllerProj.DisplayName: Smash Barrage Controller Proj
+	WallBarrageProj.DisplayName: Wall Barrage Proj
+	SmashBarrageFistProj.DisplayName: Smash Barrage Fist Proj
 }
 
 NPCs: {
