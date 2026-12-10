@@ -1,15 +1,17 @@
+using KhacesCore.Content.System;
+using Microsoft.Xna.Framework;
+using MyHeroMod.content;
+using MyHeroMod.content.Buffs.Gearshift;
+using MyHeroMod.content.Buffs.OFA9;
+using MyHeroMod.content.Buffs.Overclock;
+using MyHeroMod.content.Projectiles;
+using MyHeroMod.content.Quirks.AllForOne;
+using MyHeroMod.content.Quirks.OFA8th;
+using MyHeroMod.content.Quirks.OFA9th;
+using MyHeroMod.content.Quirks.OFA9th.Projectiles.DetroitSmash;
+using MyHeroMod.content.System;
 using Terraria;
 using Terraria.ModLoader;
-using MyHeroMod.content.System;
-using MyHeroMod.content;
-using Microsoft.Xna.Framework;
-using MyHeroMod.content.Quirks.AllForOne;
-using KhacesCore.Content.System;
-using MyHeroMod.content.Quirks.OFA9th;
-using MyHeroMod.content.Quirks.OFA8th;
-using MyHeroMod.content.Projectiles;
-using MyHeroMod.content.Buffs.Gearshift;
-using MyHeroMod.content.Quirks.OFA9th.Projectiles.DetroitSmash;
 
 namespace MyHeroMod.content.Quirks.OFA9th.Skills 
 {
@@ -17,6 +19,8 @@ public class DetroitSmashSkill : QuirkBaseSkill
 {
     public override string Name => "Detroit Smash";
     public override string Description => "Propel air forward with a massive punch";
+    public override bool IsAccessibleWithBuff => true;
+    public override int AccessibleWithBuffId => ModContent.BuffType<FullDekuArmorBuff>();
     public override string IconPath => "MyHeroMod/Assets/SkillIcons/OFA9th/DetroitSmashIcon";
 
     public override int BaseCooldown => 900;
@@ -28,15 +32,14 @@ public class DetroitSmashSkill : QuirkBaseSkill
 
 
         public override bool CheckUnlock(TransformationPlayer player)
-        {
+        {   
             if (player.HasActiveQuirk(QuirkType.OneForAll9th) || player.HasActiveQuirk(QuirkType.OneForAll8th))
-            {
                 return true;
-            }
-            else
-            {
-                return false;
-            }
+
+            if (IsAccessibleWithBuff && player.Player.HasBuff(AccessibleWithBuffId))
+                return true;
+
+            return false;
         }
 
 

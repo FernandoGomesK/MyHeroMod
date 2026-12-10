@@ -1,17 +1,18 @@
-using Microsoft.Xna.Framework;
-using Terraria;
-using Terraria.ID;
-using Terraria.ModLoader;
-using Terraria.Audio;
-using Terraria.Graphics.CameraModifiers;
-using Terraria.DataStructures;
-using MyHeroMod.content.Buffs;
 using KhacesCore.Content.System.BaseProjectiles;
+using Microsoft.Xna.Framework;
+using MyHeroMod.content.Buffs;
 using MyHeroMod.content.Projectiles;
-using MyHeroMod.content.System;
+using MyHeroMod.content.Quirks.OFA9th.Projectiles.DelawareSmash;
 using MyHeroMod.content.Quirks.OFA9th.Projectiles.DetroitSmash;
 using MyHeroMod.content.Quirks.OFA9th.Projectiles.SmashBarrage;
-using MyHeroMod.content.Quirks.OFA9th.Projectiles.DelawareSmash;
+using MyHeroMod.content.System;
+using Terraria;
+using Terraria.Audio;
+using Terraria.DataStructures;
+using Terraria.Graphics.CameraModifiers;
+using Terraria.ID;
+using Terraria.Map;
+using Terraria.ModLoader;
 
 namespace MyHeroMod.content.Quirks.OFA9th.Projectiles.Smash1000000
 { 
@@ -46,7 +47,7 @@ namespace MyHeroMod.content.Quirks.OFA9th.Projectiles.Smash1000000
 
                 Vector2 Direction = Main.MouseWorld - player.Center;
                 Direction.Normalize();
-                Vector2 Velocity = Direction * 15f;
+                Vector2 Velocity = Direction * 40f;
                 Vector2 BaseSpawnLocation = player.Center + (Direction * 90f);
 
                 Vector2 textPosition = player.Center + new Vector2(0, -30f);
@@ -95,9 +96,12 @@ namespace MyHeroMod.content.Quirks.OFA9th.Projectiles.Smash1000000
                 _ => 1200
             };
 
+
+          
+
             Vector2 Direction = Main.MouseWorld - player.Center;
             Direction.Normalize();
-            Vector2 Velocity = Direction * 15f;
+            Vector2 Velocity = Direction * 50f;
             Vector2 BaseSpawnLocation = player.Center + (Direction * 90f);
 
             Projectile.NewProjectile(player.GetSource_FromThis(), BaseSpawnLocation, Velocity, ModContent.ProjectileType<DetroitSmashAnimProj>(), maxDamage, 15f, player.whoAmI);

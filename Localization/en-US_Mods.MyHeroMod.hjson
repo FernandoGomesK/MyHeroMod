@@ -1233,6 +1233,11 @@ Buffs: {
 		DisplayName: Partial Augment Buff
 		Description: Mods.MyHeroMod.Buffs.PartialAugmentBuff.Description
 	}
+
+	FullDekuArmorBuff: {
+		DisplayName: Full Deku Armor Buff
+		Description: Mods.MyHeroMod.Buffs.FullDekuArmorBuff.Description
+	}
 }
 
 DeathMessage: "{0} destroyed their own body with 100% power!"

@@ -95,15 +95,21 @@ namespace MyHeroMod.content.Quirks.OFA9th.Projectiles.DetroitSmash
             int maxDamage = ofaPlayer.CalculateStageDamage(150, 400, 600, 1100, 2500);
 
             float damageMultiplier = 1f;
-            if (player.HasBuff(ModContent.BuffType<FullCowlingBuff>()))
-            {
-                damageMultiplier = ofaPlayer.GetFullCowlingMultiplier();
-            }
+            if (player.HasBuff(ModContent.BuffType<FullDekuArmorBuff>()))
+                {
+                damageMultiplier = 1.0f;
+                }
             else
             {
-                hurtPlayer = true;
+                if (player.HasBuff(ModContent.BuffType<FullCowlingBuff>()))
+                {
+                    damageMultiplier = ofaPlayer.GetFullCowlingMultiplier();
+                }
+                else
+                {
+                    hurtPlayer = true;
+                }
             }
-
             damageMultiplier += ofaPlayer.ConsumeFaJin(out bool usedFaJin);
 
             float rawFinalDamage = maxDamage * damageMultiplier * damageScale;
@@ -123,6 +129,7 @@ namespace MyHeroMod.content.Quirks.OFA9th.Projectiles.DetroitSmash
 
             float projSpeedModifier = ofaPlayer.percentage switch
             {
+                
                 5 => 20f,
                 10 => 25f,
                 20 => 35f,

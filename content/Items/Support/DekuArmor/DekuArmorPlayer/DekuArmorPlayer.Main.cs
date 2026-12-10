@@ -5,6 +5,7 @@ using Terraria.ModLoader;
 using Terraria.Audio;
 using MyHeroMod.content.System;
 using KhacesCore.Content.System.Interfaces;
+using MyHeroMod.content.Buffs.OFA9;
 
 namespace MyHeroMod.content.Items.Support.DekuArmor
 {
@@ -60,10 +61,15 @@ namespace MyHeroMod.content.Items.Support.DekuArmor
             {
 
 
-                Player.moveSpeed += 4.0f;
-                Player.statDefense += 4;
+                Player.moveSpeed += 6.0f;
                 Player.jumpSpeedBoost += 6f;
+                Player.statDefense += 30;
+                Player.GetDamage(DamageClass.Melee) += 0.40f;
+                Player.GetDamage(DamageClass.Magic) += 0.40f;
+                Player.GetDamage(DamageClass.Ranged) += 0.40f;
+                Player.GetAttackSpeed(DamageClass.Melee) += 0.40f;
                 Player.noFallDmg = true;
+                Player.AddBuff(ModContent.BuffType<FullDekuArmorBuff>(), 2);
             }
 
         }
