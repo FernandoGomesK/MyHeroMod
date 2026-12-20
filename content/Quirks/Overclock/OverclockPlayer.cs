@@ -33,6 +33,14 @@ namespace MyHeroMod.content.Quirks.Overclock
 
         private int ElectricSoundTimer = 0;
 
+        public int VisualTimer = 0;
+        public int VisualMaxTimer = 8;
+
+        public void TriggerVisual()
+        {
+            VisualTimer = VisualMaxTimer;
+        }
+
         public Vector2[] oldPos = new Vector2[10];
 
         public void FullReset()
@@ -40,6 +48,7 @@ namespace MyHeroMod.content.Quirks.Overclock
             isOverclockBuffActive = false;
             isOverclockFocusActive = false;
             dodgeChance = 0;
+            VisualTimer = 0;
         }
 
         public override void OnRespawn()
@@ -47,13 +56,14 @@ namespace MyHeroMod.content.Quirks.Overclock
             currentBreath = maxBreath;
             isOverclockBuffActive = false;
             isOverclockFocusActive = false;
+            VisualTimer = 0;
         }
 
         public bool TryDodge(Player.HurtInfo info)
         {
             bool hasOverclock = Player.HasBuff(ModContent.BuffType<OverclockBuff>());
             bool hasFocus = Player.HasBuff(ModContent.BuffType<OverclockFocusBuff>());
-            Main.NewText($"[Overclock TryDodge] hasBuff={hasOverclock}, hasFocus={hasFocus}, dodgeChance={dodgeChance}");
+            //Main.NewText($"[Overclock TryDodge] hasBuff={hasOverclock}, hasFocus={hasFocus}, dodgeChance={dodgeChance}");
 
             if (!hasOverclock || hasFocus)
                 return false;
@@ -61,12 +71,14 @@ namespace MyHeroMod.content.Quirks.Overclock
             if (Main.rand.NextFloat() < dodgeChance)
             {
                 Player.SetImmuneTimeForAllTypes(80);
-                SoundEngine.PlaySound(new SoundStyle("MyHeroMod/Assets/Sounds/DangerSenseSound") with { Volume = 2.0f }, Player.position);
-                Player.AddBuff(ModContent.BuffType<OverclockFocusBuff>(), 120);
+                SoundEngine.PlaySound(new SoundStyle("MyHeroMod/Assets/Sounds/OverclockDingSound") with { Volume = 2.0f }, Player.position);
+                Player.AddBuff(ModContent.BuffType<OverclockFocusBuff>(), 220);
                 isOverclockFocusActive = true;
-                Main.NewText("[Overclock TryDodge] DODGE SUCCEEDED!", Color.Yellow);
+                //Main.NewText("[Overclock TryDodge] DODGE SUCCEEDED!", Color.Yellow);
+                TriggerVisual();
                 return true;
             }
+            
 
             return false;
         }
@@ -114,6 +126,11 @@ namespace MyHeroMod.content.Quirks.Overclock
                 {
                     oldPos[i] = Player.position;
                 }
+            }
+
+            if (VisualTimer > 0)
+            {
+                VisualTimer--;
             }
         }
 

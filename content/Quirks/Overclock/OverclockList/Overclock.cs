@@ -49,7 +49,9 @@ namespace MyHeroMod.content.Quirks.Overclock.OverclockList
                 Main.NewText("Overclock!", Color.Yellow);
 
                 var ElectricityDust = ModContent.DustType<ElectricityDust>();
-                
+                SoundEngine.PlaySound(new SoundStyle("MyHeroMod/Assets/Sounds/whoosh") with { Volume = 1.0f }, player.position);
+                SoundEngine.PlaySound(new SoundStyle("MyHeroMod/Assets/Sounds/OverclockStrikeSoundEffect") with { Volume = 0.8f }, player.position);
+
 
                 for (int i = 0; i < 20; i++)
                 {

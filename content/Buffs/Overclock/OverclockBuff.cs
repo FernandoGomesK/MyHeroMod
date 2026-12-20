@@ -38,11 +38,11 @@ namespace MyHeroMod.content.Buffs.Overclock
 
             float currentChance = transPlayer.CurrentStage switch
             {
-                QuirkStage.Initial => 0.05f,
-                QuirkStage.Adequation => 0.15f,
-                QuirkStage.Intermediate => 0.25f,
-                QuirkStage.Advanced => 0.35f,
-                QuirkStage.Final => 0.50f,
+                QuirkStage.Initial => 0.20f,
+                QuirkStage.Adequation => 0.35f,
+                QuirkStage.Intermediate => 0.35f,
+                QuirkStage.Advanced => 0.45f,
+                QuirkStage.Final => 0.65f,
                 _ => 0.05f
             };
 
