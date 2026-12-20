@@ -1,41 +1,54 @@
 using Terraria;
 using Terraria.ModLoader;
 using Microsoft.Xna.Framework;
-using KhacesCore.Content.System.BaseProjectiles;
 using MyHeroMod.content.Buffs.Gearshift;
 
 namespace MyHeroMod.content.System
 {
     public class TimeStopGlobalProjectile : GlobalProjectile
     {
+        public override bool InstancePerEntity => true;
+
+        private bool isFrozen;
+        private Vector2 savedVelocity;
+
         public override bool PreAI(Projectile projectile)
         {
             if (TimeStopSystem.IsTimeStopped)
             {
-                
-                Player owner = Main.player[projectile.owner];
-                if (owner.GetModPlayer<TransformationPlayer>().HasActiveQuirk(QuirkType.Overclock))
+                if (projectile.owner >= 0 && projectile.owner < Main.maxPlayers)
                 {
-                    return base.PreAI(projectile);
+                    Player owner = Main.player[projectile.owner];
+                    var transPlayer = owner.GetModPlayer<TransformationPlayer>();
+
+                    if (transPlayer.HasActiveQuirk(QuirkType.Overclock))
+                        return base.PreAI(projectile);
+
+                    if (transPlayer.HasActiveQuirk(QuirkType.Gearshift) && owner.HasBuff(ModContent.BuffType<TopGearBuff>()))
+                        return base.PreAI(projectile);
                 }
 
-                if (owner.GetModPlayer<TransformationPlayer>().HasActiveQuirk(QuirkType.Gearshift) && owner.HasBuff(ModContent.BuffType<TopGearBuff>()))
+                if (!isFrozen)
                 {
-                    return base.PreAI(projectile);
+                    savedVelocity = projectile.velocity;
+                    isFrozen = true;
                 }
 
                 projectile.velocity = Vector2.Zero;
-                projectile.frameCounter = 0; 
-                
-            
+                projectile.frameCounter = 0;
+
                 if (projectile.timeLeft > 0)
-                {
                     projectile.timeLeft++;
-                }
-                
-                return false; 
+
+                return false;
             }
-            
+
+            if (isFrozen)
+            {
+                projectile.velocity = savedVelocity;
+                isFrozen = false;
+            }
+
             return base.PreAI(projectile);
         }
     }

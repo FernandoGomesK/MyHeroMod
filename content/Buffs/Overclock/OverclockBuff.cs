@@ -19,6 +19,8 @@ namespace MyHeroMod.content.Buffs.Overclock
 
         public override void Update(Player player, ref int buffIndex)
         {
+
+
             
            
             var overclockPlayer = player.GetModPlayer<OverclockPlayer>();
@@ -26,38 +28,37 @@ namespace MyHeroMod.content.Buffs.Overclock
             
             overclockPlayer.isOverclockBuffActive = true;
 
-            player.moveSpeed += 4.0f; 
-            player.accRunSpeed += 8.0f; 
-            player.maxRunSpeed += 8.0f; 
-            player.jumpSpeedBoost += 4.0f; 
+            player.moveSpeed += 1.0f; 
+            player.accRunSpeed += 2.0f; 
+            player.maxRunSpeed += 2.0f; 
+            player.jumpSpeedBoost += 1.0f; 
             player.noFallDmg = true;
 
-            if (transPlayer.CurrentVariant == QuirkVariant.Variant1)
+          
+
+            float currentChance = transPlayer.CurrentStage switch
             {
-                return;
-            }
-            else
+                QuirkStage.Initial => 0.05f,
+                QuirkStage.Adequation => 0.15f,
+                QuirkStage.Intermediate => 0.25f,
+                QuirkStage.Advanced => 0.35f,
+                QuirkStage.Final => 0.50f,
+                _ => 0.05f
+            };
+
+            if (currentChance > 0.9f) currentChance = 0.9f;
+            overclockPlayer.dodgeChance = currentChance;
+
+
+            if (transPlayer.CurrentVariant != QuirkVariant.Variant1 && Main.rand.NextFloat() < 0.6f)
             {
-                if (Main.rand.NextFloat() < 0.6f)
-                {
-                    int dustType = ModContent.DustType<ElectricityDust>();
+                int dustType = ModContent.DustType<ElectricityDust>();
+                Vector2 spawnOffset = Main.rand.NextVector2CircularEdge(35f, 45f);
+                Vector2 dustSpawnPos = player.Center + spawnOffset;
+                Vector2 dustVelocity = new Vector2(spawnOffset.X * 0.05f, -Main.rand.NextFloat(1f, 3f));
 
-
-                    Vector2 spawnOffset = Main.rand.NextVector2CircularEdge(35f, 45f);
-                    Vector2 dustSpawnPos = player.Center + spawnOffset;
-
-
-                    Vector2 dustVelocity = new Vector2(spawnOffset.X * 0.05f, -Main.rand.NextFloat(1f, 3f));
-
-
-                    Dust.NewDustPerfect(dustSpawnPos, dustType, dustVelocity, 0, Color.Yellow, 1.2f);
-                }
+                Dust.NewDustPerfect(dustSpawnPos, dustType, dustVelocity, 0, Color.Yellow, 1.2f);
             }
-            
-
-           
-
-           
         }
     }
 }

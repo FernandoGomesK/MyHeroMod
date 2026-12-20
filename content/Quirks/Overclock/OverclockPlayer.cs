@@ -6,10 +6,12 @@ using MyHeroMod.content.System;
 using KhacesCore.Content.System.Interfaces;
 using MyHeroMod.content.System.Interfaces;
 using MyHeroMod.content.Buffs.Overclock;
+using Terraria.Audio;
+using Microsoft.CodeAnalysis.CSharp.Syntax;
 
 namespace MyHeroMod.content.Quirks.Overclock
 {
-    public partial class OverclockPlayer : ModPlayer, IDashModifier, IQuirkResetter
+    public partial class OverclockPlayer : ModPlayer, IDashModifier, IQuirkResetter, IHeroDodgeModifier
     {
         
         public bool HasOverclockAccess(TransformationPlayer transPlayer) =>
@@ -21,6 +23,9 @@ namespace MyHeroMod.content.Quirks.Overclock
 
         public int form = 0;
         public bool isOverclockBuffActive = false;
+        public bool isOverclockFocusActive = false;
+        public float dodgeChance = 0;
+
 
         public int maxBreath = 0;
         public float currentBreath = 90f;
@@ -33,12 +38,37 @@ namespace MyHeroMod.content.Quirks.Overclock
         public void FullReset()
         {
             isOverclockBuffActive = false;
+            isOverclockFocusActive = false;
+            dodgeChance = 0;
         }
 
         public override void OnRespawn()
         {
             currentBreath = maxBreath;
             isOverclockBuffActive = false;
+            isOverclockFocusActive = false;
+        }
+
+        public bool TryDodge(Player.HurtInfo info)
+        {
+            bool hasOverclock = Player.HasBuff(ModContent.BuffType<OverclockBuff>());
+            bool hasFocus = Player.HasBuff(ModContent.BuffType<OverclockFocusBuff>());
+            Main.NewText($"[Overclock TryDodge] hasBuff={hasOverclock}, hasFocus={hasFocus}, dodgeChance={dodgeChance}");
+
+            if (!hasOverclock || hasFocus)
+                return false;
+
+            if (Main.rand.NextFloat() < dodgeChance)
+            {
+                Player.SetImmuneTimeForAllTypes(80);
+                SoundEngine.PlaySound(new SoundStyle("MyHeroMod/Assets/Sounds/DangerSenseSound") with { Volume = 2.0f }, Player.position);
+                Player.AddBuff(ModContent.BuffType<OverclockFocusBuff>(), 120);
+                isOverclockFocusActive = true;
+                Main.NewText("[Overclock TryDodge] DODGE SUCCEEDED!", Color.Yellow);
+                return true;
+            }
+
+            return false;
         }
 
         public override void PreUpdate()
@@ -90,20 +120,24 @@ namespace MyHeroMod.content.Quirks.Overclock
         public override void ResetEffects()
         {
             isOverclockBuffActive = false;
+            isOverclockFocusActive = false;
+            dodgeChance = 0f;
+
             var transPlayer = Player.GetModPlayer<TransformationPlayer>();
-
-            breathDrainRate = 1f;
-
-            if (transPlayer.Nature == NatureType.HigherBrainPower)
-            {
-                breathDrainRate = 0.66f;
-            }
+            breathDrainRate = transPlayer.Nature == NatureType.HigherBrainPower ? 0.66f : 1f;
         }
 
         public override void PostUpdateMiscEffects()
         {
-            if (isOverclockBuffActive)
-                Player.GetModPlayer<AfterimagePlayer>().Request(AfterimagePalettes.Rainbow);
+            if (!isOverclockBuffActive)
+                return;
+
+            var transPlayer = Player.GetModPlayer<TransformationPlayer>();
+            var palette = IsChromeVariant(transPlayer)
+                ? AfterimagePalettes.Rainbow
+                : AfterimagePalettes.Yellow;
+
+            Player.GetModPlayer<AfterimagePlayer>().Request(palette);
         }
 
         public override void PostUpdate()
@@ -115,13 +149,25 @@ namespace MyHeroMod.content.Quirks.Overclock
             if (Player.HasBuff(ModContent.BuffType<OverclockBuff>()))
             {
                 isOverclockBuffActive = true;
-                currentBreath -= breathDrainRate;
+
+                if (Player.HasBuff(ModContent.BuffType<OverclockFocusBuff>())) 
+                {
+                    currentBreath -= breathDrainRate;
+                }
+                else 
+                {
+                    currentBreath -= (breathDrainRate / 3);
+                }
+                
+                
 
                 if (currentBreath <= 0)
                 {
                     currentBreath = 0;
                     isOverclockBuffActive = false;
                     Player.ClearBuff(ModContent.BuffType<OverclockBuff>());
+                    Player.ClearBuff(ModContent.BuffType<OverclockFocusBuff>());
+                    isOverclockFocusActive = false;
 
                     if (IsChromeVariant(transPlayer))
                     {

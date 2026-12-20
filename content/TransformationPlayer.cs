@@ -4,6 +4,7 @@ using Microsoft.Xna.Framework;
 using MyHeroMod.content.Quirks.AllForOne;
 using MyHeroMod.content.Quirks.DangerSense;
 using MyHeroMod.content.Quirks.OFA9th;
+using MyHeroMod.content.Quirks.Overclock;
 using MyHeroMod.content.Quirks.Smokescreen;
 using MyHeroMod.content.System;
 using MyHeroMod.content.System.Handlers;
@@ -187,6 +188,10 @@ namespace MyHeroMod.content
         {
             var dangerPlayer = Player.GetModPlayer<DangerSensePlayer>();
             var smokePlayer = Player.GetModPlayer<SmokescreenPlayer>();
+            var overclockPlayer = Player.GetModPlayer<OverclockPlayer>();
+
+            if (overclockPlayer.TryDodge(info))
+                return true;
 
             float dangerChance = dangerPlayer.isDangerSenseActive ? dangerPlayer.dodgeChance : 0f;
             float smokeChance = smokePlayer.isSmokescreenActive ? smokePlayer.dodgeChance : 0f;

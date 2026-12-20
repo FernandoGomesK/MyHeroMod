@@ -11,6 +11,7 @@ namespace MyHeroMod.content.System
     {
         public static readonly Color[] Rainbow = { Color.Lime, Color.DeepSkyBlue, Color.Yellow, Color.Red, Color.Magenta, Color.Cyan };
         public static readonly Color[] Blue = { Color.RoyalBlue };
+        public static readonly Color[] Yellow = { Color.Yellow };
     }
 
     public class AfterimagePlayer : ModPlayer

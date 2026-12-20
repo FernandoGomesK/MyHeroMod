@@ -21,7 +21,7 @@ namespace MyHeroMod.content.System
                 Player p = Main.player[i];
                 
                
-                if (p.active && !p.dead && p.HasBuff(ModContent.BuffType<OverclockBuff>()))
+                if (p.active && !p.dead && p.HasBuff(ModContent.BuffType<OverclockFocusBuff>()))
                 {
                     IsTimeStopped = true;
                     break; 

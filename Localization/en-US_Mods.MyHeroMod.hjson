@@ -866,6 +866,21 @@ Items: {
 		DisplayName: Muscular Body Arm
 		Tooltip: ""
 	}
+
+	OclockBreastplate: {
+		DisplayName: Oclock Breastplate
+		Tooltip: ""
+	}
+
+	OclockLeggings: {
+		DisplayName: Oclock Leggings
+		Tooltip: ""
+	}
+
+	OclockHelmet: {
+		DisplayName: Oclock Helmet
+		Tooltip: ""
+	}
 }
 
 Buffs: {
@@ -1238,6 +1253,11 @@ Buffs: {
 		DisplayName: Full Deku Armor Buff
 		Description: Mods.MyHeroMod.Buffs.FullDekuArmorBuff.Description
 	}
+
+	OverclockFocusBuff: {
+		DisplayName: Overclock Focus Buff
+		Description: Mods.MyHeroMod.Buffs.OverclockFocusBuff.Description
+	}
 }
 
 DeathMessage: "{0} destroyed their own body with 100% power!"
@@ -1460,6 +1480,9 @@ Projectiles: {
 	SmashBarrageControllerProj.DisplayName: Smash Barrage Controller Proj
 	WallBarrageProj.DisplayName: Wall Barrage Proj
 	SmashBarrageFistProj.DisplayName: Smash Barrage Fist Proj
+	SpeedThroughProj.DisplayName: Speed Through Proj
+	RingLightProj.DisplayName: Ring Light Proj
+	InstantPunchesProj.DisplayName: Instant Punches Proj
 }
 
 NPCs: {
