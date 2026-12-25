@@ -29,7 +29,8 @@ namespace MyHeroMod.content
         Float, Flight, Gearshift, FaJin, SmokeScreen, DangerSense,
         BlackWhip, Tape, Overclock, Erasure, SuperRegeneration, SlideAndGlide,
         Decay, Rivet, SpringLikeLimbs, Rabbit, DarkShadow, Overhaul,
-        ZeroGravity, FierceWings, OpticBlast, Hardening, Jet, MuscleAugmentation, Grasshoper
+        ZeroGravity, FierceWings, OpticBlast, Hardening, Jet, MuscleAugmentation, Grasshoper,
+        Rewind
     }
 
     /// <summary>

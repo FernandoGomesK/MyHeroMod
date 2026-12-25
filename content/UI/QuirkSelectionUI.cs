@@ -85,6 +85,7 @@ namespace MyHeroMod.content.UI
             CreateButton("Grasshoper", QuirkType.Grasshoper, Color.Green, QuirkVariant.Default);
             CreateButton("Shin", QuirkType.Grasshoper, Color.LimeGreen, QuirkVariant.Variant1);
             CreateButton("Grasshoper (Variant 2)", QuirkType.Grasshoper, Color.YellowGreen, QuirkVariant.Variant2);
+            CreateButton("Rewind", QuirkType.Rewind, Color.LightBlue); 
 
             // Red X to close
             UIText closeButton = new UIText("X", 1.2f);

@@ -29,6 +29,7 @@ using MyHeroMod.content.Buffs.Float;
 using MyHeroMod.content.Buffs.OFA9;
 using MyHeroMod.content.Buffs.Blackwhip;
 using MyHeroMod.content.Buffs.Smokescreen;
+using MyHeroMod.content.Buffs.Rewind;
 
 
 
@@ -65,12 +66,14 @@ namespace MyHeroMod.content.Quirks.OFA9th
 
         public void AddStrain(int amount)
         {
+            if (Player.HasBuff(ModContent.BuffType<RewindDrugBuff>()))
+                return;
+
             var transPlayer = Player.GetModPlayer<TransformationPlayer>();
             var AFOPlayer = Player.GetModPlayer<AllForOnePlayer>();
 
             if (isQuirkless)
             {
-                
                 embersAmount -= amount;
 
                 if (embersAmount <= 0)
@@ -323,18 +326,17 @@ namespace MyHeroMod.content.Quirks.OFA9th
 
             if (isFullCowlingBuffActive)
             {
-                
                 HandleFullCowlingEffects();
                 Lighting.AddLight(Player.Center, Color.LimeGreen.ToVector3() * 1.0f);
                 ElectricSoundTimer++;
-                StrainPenaltyPerSecond = strainDrain;
+                StrainPenaltyPerSecond = Player.HasBuff(ModContent.BuffType<RewindDrugBuff>()) ? 0 : strainDrain;
             }
             else
             {
                 StrainPenaltyPerSecond = 0;
             }
 
-            }
+        }
         
     }
 }

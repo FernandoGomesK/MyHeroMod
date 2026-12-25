@@ -13,6 +13,7 @@ using MyHeroMod.content.UI.TemperatureUI;
 using MyHeroMod.content.UI.EngineUI;
 using MyHeroMod.content.UI.FierceWingsUI;
 using MyHeroMod.content.UI.FlightUI;
+using MyHeroMod.content.UI.RewindUI;
 using MyHeroMod.content.UI.FullCowlUI;
 using MyHeroMod.content.UI.ZeroGravityUI;
 using MyHeroMod.content.UI.OpticUI;
@@ -77,7 +78,8 @@ namespace MyHeroMod.content.UI
                     new HudBar(new FullCowlingUIState(), "MyHeroMod: Full Cowling Bar"),
                     new HudBar(new RedRiotShieldUIState(), "MyHeroMod: Red Riot Bar"),
                     new HudBar(new FierceUIState(), "MyHeroMod: Fierce Wings Bar"),
-                    new HudBar(new MeltdownUIState(), "MyHeroMod: Meltdown Bar")
+                    new HudBar(new MeltdownUIState(), "MyHeroMod: Meltdown Bar"),
+                    new HudBar(new RewindUIState(), "MyHeroMod: Rewind Bar")
                 };
 
                 KhacesCore.Content.System.CoreUISystem.RegisterTab(

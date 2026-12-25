@@ -15,7 +15,7 @@ public class InstantPunchesSkill : QuirkBaseSkill
 {
     public override string Name => "Instant Punches";
     public override string Description => "Perform a series of dashes in quick succession";
-    public override string IconPath => "MyHeroMod/Assets/SkillIcons/Jet/DashChainIcon";
+    public override string IconPath => "MyHeroMod/Assets/SkillIcons/Overclock/OverclockInstantIcon";
     public override string Category => "Overclock";
 
     public override int BaseCooldown => 60;
