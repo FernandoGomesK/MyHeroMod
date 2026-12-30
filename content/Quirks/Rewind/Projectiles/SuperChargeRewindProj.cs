@@ -3,20 +3,24 @@ using Terraria;
 using Terraria.Audio;
 using Terraria.ID;
 using Terraria.ModLoader;
-using MyHeroMod.content.Buffs.Gearshift;
+using MyHeroMod.content.Buffs.Rewind;
+using System;
 
-namespace MyHeroMod.content.Quirks.GearShift.Projectiles;
+namespace MyHeroMod.content.Quirks.Rewind.Projectiles;
 
 /// <summary>
-/// Hand projectile that gives <see cref="ChangedGearBuff"/> to the first allied player it touches.
+/// Hand projectile that gives <see cref="RewindBuff"/> to the first allied player it touches.
 /// Allies are any other player, as long as the owner is not in PvP. It never interacts with NPCs.
 /// </summary>
-public class SuperChargeRwewindProj : ModProjectile
+public class SuperChargeRewindProj : ModProjectile
 {
     #region Tuning
 
-    /// <summary>Duration of the buff given to the ally, in ticks.</summary>
-    public const int BuffDuration = 60 * 30;
+    /// <summary>Base buff duration in ticks per point of the owner's MaxRewindCharge (36 ticks = 0.6s).</summary>
+    public const int TicksPerCharge = 36;
+
+    /// <summary>Fallback duration if needed, in ticks.</summary>
+    public const int MinBuffDuration = 1800; // 30 seconds
 
     #endregion
 
@@ -26,7 +30,7 @@ public class SuperChargeRwewindProj : ModProjectile
     {
         Projectile.width = 32;
         Projectile.height = 32;
-        Projectile.friendly = false; 
+        Projectile.friendly = false;
         Projectile.hostile = false;
         Projectile.tileCollide = true;
         Projectile.penetrate = -1;
@@ -43,7 +47,7 @@ public class SuperChargeRwewindProj : ModProjectile
         if (Main.netMode != NetmodeID.Server && Main.rand.NextBool(2))
             Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, DustID.Electric);
 
-        // Hit detection only runs on the owner's client; the buff is then synced through vanilla buff packets
+        // Hit detection only runs on the owner's client; the buff is then synced via ApplyRewindBuff
         if (Projectile.owner != Main.myPlayer)
             return;
 
@@ -58,7 +62,7 @@ public class SuperChargeRwewindProj : ModProjectile
 
             if (Projectile.Hitbox.Intersects(target.Hitbox))
             {
-                GiveBuff(target);
+                GiveBuff(owner, target);
                 Projectile.Kill();
                 break;
             }
@@ -74,16 +78,28 @@ public class SuperChargeRwewindProj : ModProjectile
             && target.whoAmI != owner.whoAmI;
     }
 
-    private void GiveBuff(Player target)
+    private void GiveBuff(Player owner, Player target)
     {
-        target.AddBuff(ModContent.BuffType<ChangedGearBuff>(), BuffDuration);
+        var rewindPlayer = owner.GetModPlayer<RewindPlayer>();
+        int duration = Math.Max(MinBuffDuration, rewindPlayer.MaxRewindCharge * TicksPerCharge);
 
-        CombatText.NewText(target.Hitbox, Color.Cyan, "Gear Changed!");
+        target.AddBuff(ModContent.BuffType<RewindBuff>(), duration);
+
+        if (Main.netMode == NetmodeID.MultiplayerClient)
+        {
+            ModPacket packet = Mod.GetPacket();
+            packet.Write((byte)MyHeroMod.MessageType.ApplyRewindBuff);
+            packet.Write((byte)target.whoAmI);
+            packet.Write(duration);
+            packet.Send();
+        }
+
+        CombatText.NewText(target.Hitbox, Color.Cyan, "Rewinding Damage!");
         SoundEngine.PlaySound(SoundID.Item4, target.position);
 
         for (int i = 0; i < 10; i++)
         {
-            Dust d = Dust.NewDustDirect(target.position, target.width, target.height, DustID.Electric, 0f, 0f, 0, Color.Cyan, 1f);
+            Dust d = Dust.NewDustDirect(target.position, target.width, target.height, DustID.Torch, 0f, 0f, 0, Color.LightYellow, 1f);
             d.noGravity = true;
         }
     }

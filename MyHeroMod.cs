@@ -1,6 +1,8 @@
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using MyHeroMod.content;
+using MyHeroMod.content.Buffs.Gearshift;
+using MyHeroMod.content.Buffs.Rewind;
 using MyHeroMod.content.Npcs.Enemies.Nomu;
 using MyHeroMod.content.Quirks.AllForOne;
 using MyHeroMod.content.Quirks.Erasure;
@@ -100,7 +102,9 @@ namespace MyHeroMod
             SyncFaJin,
             StealNPCQuirk,
             StealPlayerQuirk,
-            SpawnNomu
+            SpawnNomu,
+            ApplyChangedGearBuff,
+            ApplyRewindBuff
         }
 
         #endregion
@@ -164,6 +168,12 @@ namespace MyHeroMod
                         break;
                     case MessageType.SpawnNomu:
                         HandleSpawnNomu(reader, whoAmI);
+                        break;
+                    case MessageType.ApplyChangedGearBuff:
+                        HandleApplyChangedGearBuff(reader, whoAmI);
+                        break;
+                    case MessageType.ApplyRewindBuff:
+                        HandleApplyRewindBuff(reader, whoAmI);
                         break;
                 }
             }
@@ -492,6 +502,55 @@ namespace MyHeroMod
                         }
                     }
                 }
+            }
+        }
+
+        /// <summary>Applies ChangedGearBuff to a target player and relays it to all clients.</summary>
+        private void HandleApplyChangedGearBuff(BinaryReader reader, int whoAmI)
+        {
+            byte targetId = reader.ReadByte();
+            int duration = reader.ReadInt32();
+
+            if (targetId >= Main.maxPlayers)
+                return;
+
+            Player target = Main.player[targetId];
+            if (!target.active || target.dead)
+                return;
+
+            target.AddBuff(ModContent.BuffType<ChangedGearBuff>(), duration);
+
+            if (Main.netMode == NetmodeID.Server)
+            {
+                ModPacket packet = GetPacket();
+                packet.Write((byte)MessageType.ApplyChangedGearBuff);
+                packet.Write(targetId);
+                packet.Write(duration);
+                packet.Send(-1, whoAmI); // Send to everyone else (including the target)
+            }
+        }
+        /// <summary>Applies RewindBuff to a target player and relays it to all clients.</summary>
+        private void HandleApplyRewindBuff(BinaryReader reader, int whoAmI)
+        {
+            byte targetId = reader.ReadByte();
+            int duration = reader.ReadInt32();
+
+            if (targetId >= Main.maxPlayers)
+                return;
+
+            Player target = Main.player[targetId];
+            if (!target.active || target.dead)
+                return;
+
+            target.AddBuff(ModContent.BuffType<RewindBuff>(), duration);
+
+            if (Main.netMode == NetmodeID.Server)
+            {
+                ModPacket packet = GetPacket();
+                packet.Write((byte)MessageType.ApplyRewindBuff);
+                packet.Write(targetId);
+                packet.Write(duration);
+                packet.Send(-1, whoAmI); // Send to everyone else (including the target)
             }
         }
 

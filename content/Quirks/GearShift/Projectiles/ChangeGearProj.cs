@@ -78,6 +78,15 @@ public class ChangeGearProj : ModProjectile
     {
         target.AddBuff(ModContent.BuffType<ChangedGearBuff>(), BuffDuration);
 
+        if (Main.netMode == NetmodeID.MultiplayerClient)
+        {
+            ModPacket packet = Mod.GetPacket();
+            packet.Write((byte)MyHeroMod.MessageType.ApplyChangedGearBuff);
+            packet.Write((byte)target.whoAmI);
+            packet.Write(BuffDuration);
+            packet.Send();
+        }
+
         CombatText.NewText(target.Hitbox, Color.Cyan, "Gear Changed!");
         SoundEngine.PlaySound(SoundID.Item4, target.position);
 

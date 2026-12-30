@@ -1277,6 +1277,11 @@ Buffs: {
 		// DisplayName: Rewind Drug Buff
 		// Description: Mods.MyHeroMod.Buffs.RewindDrugBuff.Description
 	}
+
+	RewindCooldownBuff: {
+		// DisplayName: Rewind Cooldown Buff
+		// Description: Mods.MyHeroMod.Buffs.RewindCooldownBuff.Description
+	}
 }
 
 DeathMessage: "{0} destruiu o seu próprio corpo com 100% de poder!"
@@ -1505,6 +1510,7 @@ Projectiles: {
 	// AreaRewindProj.DisplayName: Area Rewind Proj
 	// SuperChargeRwewindProj.DisplayName: Super Charge Rwewind Proj
 	// SelfRewindProj.DisplayName: Self Rewind Proj
+	// SuperChargeRewindProj.DisplayName: Super Charge Rewind Proj
 }
 
 NPCs: {

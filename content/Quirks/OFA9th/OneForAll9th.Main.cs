@@ -66,10 +66,10 @@ namespace MyHeroMod.content.Quirks.OFA9th
 
         public void AddStrain(int amount)
         {
-            if (Player.HasBuff(ModContent.BuffType<RewindDrugBuff>()))
+            if (Player.HasBuff(ModContent.BuffType<RewindDrugBuff>()) || Player.HasBuff(ModContent.BuffType<RewindBuff>()))
                 return;
 
-            var transPlayer = Player.GetModPlayer<TransformationPlayer>();
+            var transPlayer = Player.GetModPlayer<TransformationPlayer>(); 
             var AFOPlayer = Player.GetModPlayer<AllForOnePlayer>();
 
             if (isQuirkless)
@@ -329,7 +329,7 @@ namespace MyHeroMod.content.Quirks.OFA9th
                 HandleFullCowlingEffects();
                 Lighting.AddLight(Player.Center, Color.LimeGreen.ToVector3() * 1.0f);
                 ElectricSoundTimer++;
-                StrainPenaltyPerSecond = Player.HasBuff(ModContent.BuffType<RewindDrugBuff>()) ? 0 : strainDrain;
+                StrainPenaltyPerSecond = Player.HasBuff(ModContent.BuffType<RewindDrugBuff>()) || Player.HasBuff(ModContent.BuffType<RewindBuff>()) ? 0 : strainDrain;
             }
             else
             {

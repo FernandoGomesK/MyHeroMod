@@ -1,5 +1,6 @@
 using Microsoft.Xna.Framework;
 using MyHeroMod.content;
+using MyHeroMod.content.Buffs.Rewind;
 using MyHeroMod.content.Quirks.Rewind;
 using MyHeroMod.content.Quirks.Rewind.Projectiles;
 using MyHeroMod.content.System;
@@ -10,7 +11,7 @@ public class AreaRewindSkill : QuirkBaseSkill
 {
     public override string Name => "Area Rewind";
     public override string Description => "Rewinds people in a surrounding area";
-    public override string IconPath => "MyHeroMod/Assets/Skills/AreaRewind";
+    public override string IconPath => "MyHeroMod/Assets/SkillIcons/Rewind/AreaRewindIcon";
     public override string Category => "Rewind";
 
     public override int BaseCooldown => 120;
@@ -35,7 +36,7 @@ public class AreaRewindSkill : QuirkBaseSkill
             }
         }
 
-        if (rewindPlayer.RewindCharge <= 0f)
+        if (rewindPlayer.RewindCharge <= 0f | player.HasBuff(ModContent.BuffType<RewindCooldownBuff>()))
             return;
 
         Projectile.NewProjectile(
