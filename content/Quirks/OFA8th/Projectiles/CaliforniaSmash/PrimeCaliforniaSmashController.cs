@@ -1,78 +1,33 @@
 using Microsoft.Xna.Framework;
+using MyHeroMod.content.Buffs.OFA8;
+using MyHeroMod.content.Projectiles.DetroitSmash;
+using MyHeroMod.content.Quirks.OFA8th.Projectiles.TexasSmash;
+using MyHeroMod.content.Quirks.OFA9th.Projectiles.AirRingExplosion;
 using Terraria;
+using Terraria.Audio;
 using Terraria.ID;
 using Terraria.ModLoader;
-using Terraria.Audio;
-using MyHeroMod.content.Buffs.OFA8;
-
-
 
 namespace MyHeroMod.content.Quirks.OFA8th.Projectiles.CaliforniaSmash
 {
     public class PrimeCaliforniaSmashController : ModProjectile
     {
-        
         public override void SetDefaults()
         {
-            Projectile.width = 10; 
+            Projectile.width = 10;
             Projectile.height = 10;
             Projectile.friendly = true;
             Projectile.hostile = false;
-            Projectile.tileCollide = true; 
-            Projectile.penetrate = 1; 
-            Projectile.timeLeft = 120; 
-            Projectile.alpha = 255; // Invisível
+            Projectile.tileCollide = false;
+            Projectile.penetrate = -1;
+            Projectile.timeLeft = 120;
+            Projectile.alpha = 255;
         }
 
         public override void AI()
         {
             Player player = Main.player[Projectile.owner];
-
-        var ofa8Player = player.GetModPlayer<OneForAll8thPlayer>();
-        var transPlayer = player.GetModPlayer<TransformationPlayer>();
-
-
-        float damageMultiplier = 1.0f;
-        int MaxDamage = 50;
-         
-
-            switch(transPlayer.CurrentStage){
-                case QuirkStage.Initial:
-                MaxDamage = 50;
-                break;
-            
-                case QuirkStage.Adequation:
-                MaxDamage = 50;
-                break;
-          
-                case QuirkStage.Intermediate:
-                MaxDamage = 110;
-                break;
-            
-                case QuirkStage.Advanced:
-                MaxDamage = 250;
-                break;
-          
-                case QuirkStage.Final:
-                MaxDamage = 700;
-                break;
-        
-                default:
-                MaxDamage =50;
-                break;
-                    
-            }
-
-            if (player.HasBuff(ModContent.BuffType<StockPileBuff>()) || ofa8Player.form == 1) {
-                damageMultiplier = 1.5f; 
-            }
-            else if (player.HasBuff(ModContent.BuffType<StockPileBuff>() ) || ofa8Player.form == 2)  {
-                damageMultiplier = 2.5f;
-            }
-
-            var finalDamage = (int)(damageMultiplier * MaxDamage);
-
-            if (player.dead || !player.active)
+            if (!player.active || player.dead)
             {
                 Projectile.Kill();
                 return;
@@ -80,82 +35,154 @@ namespace MyHeroMod.content.Quirks.OFA8th.Projectiles.CaliforniaSmash
 
             Projectile.Center = player.Center;
             player.heldProj = Projectile.whoAmI;
-            
-            // --- FASE 1: SUBIDA (O Pulo) ---
-            // Dura 15 frames (0.25 segundos)
-            if (Projectile.ai[0] < 15)
+
+            // --- FASE 1: SUBIDA E GIRO (30 frames = 0.5 segundos) ---
+            if (Projectile.ai[0] < 30)
             {
                 Projectile.ai[0]++;
 
-                
-                player.velocity.Y = -15f;  // Joga o player para CIMA (Aumentei para 15f para subir mais)
-                
-                // Animação de Giro
-                player.fullRotation += 0.4f * player.direction;
-                player.fullRotationOrigin = player.Size / 2;
-                
-                // Partículas saindo do player enquanto sobe
-                if (Main.rand.NextBool(3))
+                player.velocity.Y = Projectile.ai[0] < 15 ? -15f : -6f;
+
+                player.fullRotationOrigin = player.Size / 2f;
+                player.fullRotation = Projectile.ai[0] * 0.45f * player.direction;
+
+                if (Main.netMode != NetmodeID.Server)
                 {
-                    Dust.NewDust(player.position, player.width, player.height, DustID.Smoke, 0, 0, 100, default, 1f);
+                    SpawnSpinParticles(player, Projectile.ai[0]);
                 }
             }
-            // --- FASE 2: CÁLCULO DA MIRA (Frame 15) ---
-            else if (Projectile.ai[0] == 15)
+            // --- FASE 2: DISPARO (Frame 30) ---
+            else
             {
-                Vector2 Velocity = Main.MouseWorld - player.Center;
-                Velocity.Normalize();
-                Velocity *= 15f;
+                var ofa8Player = player.GetModPlayer<OneForAll8thPlayer>();
 
-                Projectile.NewProjectile(
-                player.GetSource_FromThis(),
-                player.Center,
-                Velocity,
-                ModContent.ProjectileType<PrimeCaliforniaSmashProj>(),
-                finalDamage, 
-                2f, 
-                player.whoAmI); // Aplica no player
+                int maxDamage = ofa8Player.CalculateStageDamage(50, 50, 110, 250, 700);
+                float damageMultiplier = ofa8Player.GetStockFormMulti();
+                if (damageMultiplier <= 0f)
+                    damageMultiplier = 1f;
+
+                int finalDamage = (int)player.GetTotalDamage(DamageClass.Melee).ApplyTo(maxDamage * damageMultiplier);
+
+                float finalProjSpeed = ofa8Player.form switch
+                {
+                    1 => 40f,
+                    2 => 60f,
+                    _ => 30f
+                };
+
+                Vector2 direction = (Main.MouseWorld - player.Center).SafeNormalize(Vector2.UnitX * player.direction);
+                Vector2 velocity = direction * finalProjSpeed;
+                Vector2 baseSpawnLocation = player.Center + (direction * 90f);
+
+                if (Projectile.owner == Main.myPlayer)
+                {
+                    Projectile.NewProjectile(
+                        player.GetSource_FromThis(),
+                        baseSpawnLocation,
+                        velocity,
+                        ModContent.ProjectileType<PrimeTexasSmashProj>(),
+                        finalDamage,
+                        2f,
+                        player.whoAmI
+                    );
+
+                    // Integrated Air Ring from Texas Smash
+                    Projectile.NewProjectile(
+                        player.GetSource_FromThis(),
+                        baseSpawnLocation,
+                        direction * 1f,
+                        ModContent.ProjectileType<AirRingShotProj>(),
+                        0,
+                        0f,
+                        player.whoAmI
+                    );
+                }
+
+                var onomatopoeiaType = ModContent.ProjectileType<AllMightDetroitSmashOnomatopoeia>();
+
+                int textIdx = Projectile.NewProjectile(
+                        player.GetSource_FromThis(),
+                        player.Center + new Vector2(0, -160f),
+                        Vector2.Zero,
+                        onomatopoeiaType,
+                        0,
+                        0f,
+                        player.whoAmI
+                    );
+
+                if (textIdx >= 0 && textIdx < Main.maxProjectiles)
+                {
+                    Main.projectile[textIdx].scale = 2.5f;
+                }
 
                 player.fullRotation = 0f;
-
-                 Projectile.Kill();
+                Projectile.Kill();
             }
-           
-           
+        }
+
+        private void SpawnSpinParticles(Player player, float timer)
+        {
+            float baseAngle = timer * 0.6f * player.direction;
+
+            for (int i = 0; i < 2; i++)
+            {
+                float angle = baseAngle + (MathHelper.Pi * i);
+                Vector2 offset = new Vector2(42f, 0f).RotatedBy(angle);
+                Vector2 tangent = offset.SafeNormalize(Vector2.Zero).RotatedBy(MathHelper.PiOver2 * player.direction) * 4f;
+
+                Dust spiral = Dust.NewDustPerfect(
+                    player.Center + offset,
+                    i == 0 ? DustID.GoldFlame : DustID.WhiteTorch,
+                    tangent,
+                    80,
+                    i == 0 ? Color.Gold : Color.White,
+                    2.0f
+                );
+                spiral.noGravity = true;
+            }
+
+            if (Main.rand.NextBool(2))
+            {
+                Dust smoke = Dust.NewDustDirect(
+                    player.position,
+                    player.width,
+                    player.height,
+                    DustID.Smoke,
+                    Main.rand.NextFloat(-1.5f, 1.5f),
+                    Main.rand.NextFloat(2f, 4f),
+                    100,
+                    Color.WhiteSmoke,
+                    2.2f
+                );
+                smoke.noGravity = true;
+            }
         }
 
         public override void OnKill(int timeLeft)
         {
             Player player = Main.player[Projectile.owner];
-            
-            // Para o player e reseta a rotação ao bater
-            player.velocity = Vector2.Zero;
-            player.fullRotation = 0f; 
+            player.fullRotation = 0f;
 
-            SoundEngine.PlaySound(SoundID.Item62, Projectile.position); 
+            SoundEngine.PlaySound(SoundID.Item62, Projectile.position);
 
-            // Efeito Visual da Explosão
-            for (int i = 0; i < 50; i++)
+            if (Main.netMode != NetmodeID.Server)
             {
-                int fire = Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, DustID.Torch, 0, 0, 100, default, 4f);
-                Main.dust[fire].velocity *= 6f;
-                Main.dust[fire].noGravity = true;
+                for (int i = 0; i < 36; i++)
+                {
+                    float angle = MathHelper.TwoPi * i / 36f;
+                    Vector2 dir = new Vector2(1f, 0f).RotatedBy(angle);
 
-                int smoke = Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, DustID.Smoke, 0, 0, 100, default, 3f);
-                Main.dust[smoke].velocity *= 4f;
+                    Dust ring = Dust.NewDustPerfect(
+                        player.Center,
+                        DustID.GoldFlame,
+                        dir * Main.rand.NextFloat(6f, 10f),
+                        80,
+                        Color.Gold,
+                        2.4f
+                    );
+                    ring.noGravity = true;
+                }
             }
-            
-            // Dica: Adicione dano em área aqui criando outro projétil de explosão se quiser
-        }
-        
-        public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)
-        {
-            Projectile.Kill(); // Garante que exploda ao tocar inimigos
-        }
-        
-        public override bool OnTileCollide(Vector2 oldVelocity)
-        {
-            return true; // Garante que exploda ao tocar chão/parede
         }
     }
 }

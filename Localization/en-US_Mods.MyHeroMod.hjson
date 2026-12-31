@@ -1507,6 +1507,20 @@ Projectiles: {
 	SuperChargeRwewindProj.DisplayName: Super Charge Rwewind Proj
 	SelfRewindProj.DisplayName: Self Rewind Proj
 	SuperChargeRewindProj.DisplayName: Super Charge Rewind Proj
+	AllMightDetroitOnomatopoeia.DisplayName: All Might Detroit Onomatopoeia
+	AllMightDetroitSmashOnomatopoeia.DisplayName: All Might Detroit Smash Onomatopoeia
+	ChargeTexasProj.DisplayName: Charge Texas Proj
+	AllMightTexasOnomatopoeia.DisplayName: All Might Texas Onomatopoeia
+	MissouriSmashProj.DisplayName: Missouri Smash Proj
+	SmashTyphoonProj.DisplayName: Smash Typhoon Proj
+	AllMightCaliforniaOnomatopoeia.DisplayName: All Might California Onomatopoeia
+	AllMightCarolinaOnomatopoeia.DisplayName: All Might Carolina Onomatopoeia
+	AllMightMissouriOnomatopoeia.DisplayName: All Might Missouri Onomatopoeia
+	EmberSmashOnomatopoeia.DisplayName: Ember Smash Onomatopoeia
+	StatesOfOnomatopoeia.DisplayName: States Of Onomatopoeia
+	UnitedOnomatopoeia.DisplayName: United Onomatopoeia
+	ChargeUnitedStatesProj.DisplayName: Charge United States Proj
+	OneForAllUsersProj.DisplayName: One For All Users Proj
 }
 
 NPCs: {
@@ -1583,6 +1597,26 @@ Configs: {
 		DecayDestroys: {
 			Label: Decay Destroys
 			Tooltip: Toggle the decay quirk being able to destroy blocks
+		}
+	}
+
+	MyHeroServerConfig: {
+		DisplayName: My Hero Server Config
+		Headers.WorldDestruction: World Destruction Header
+
+		DecayDestroys: {
+			Label: Decay Destroys
+			Tooltip: ""
+		}
+
+		ExplosionDestroys: {
+			Label: Explosion Destroys
+			Tooltip: ""
+		}
+
+		OneForAllDestroys: {
+			Label: One For All Destroys
+			Tooltip: ""
 		}
 	}
 }

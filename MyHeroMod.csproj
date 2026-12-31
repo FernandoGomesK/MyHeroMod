@@ -19,6 +19,7 @@
     </ItemGroup>
 
 	<ItemGroup>
+	  <Folder Include="content\Buffs\Stockpile\" />
 	  <Folder Include="content\Hairs\AllMightHair\" />
 	</ItemGroup>
 

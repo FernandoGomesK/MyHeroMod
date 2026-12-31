@@ -1,9 +1,10 @@
 using Microsoft.Xna.Framework;
+using MyHeroMod.content.Buffs.OFA8;
+using MyHeroMod.content.Projectiles.DetroitSmash;
 using Terraria;
+using Terraria.Audio;
 using Terraria.ID;
 using Terraria.ModLoader;
-using Terraria.Audio;
-using MyHeroMod.content.Buffs.OFA8;
 
 
 
@@ -167,8 +168,23 @@ namespace MyHeroMod.content.Quirks.OFA8th.Projectiles.CarolinaSmash
                 int smoke = Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, DustID.Smoke, 0, 0, 100, default, 3f);
                 Main.dust[smoke].velocity *= 4f;
             }
-            
-            // Dica: Adicione dano em área aqui criando outro projétil de explosão se quiser
+
+            var onomatopoeiaType = ModContent.ProjectileType<AllMightDetroitSmashOnomatopoeia>();
+
+            int textIdx = Projectile.NewProjectile(
+                    player.GetSource_FromThis(),
+                    player.Center + new Vector2(0, -160f),
+                    Vector2.Zero,
+                    onomatopoeiaType,
+                    0,
+                    0f,
+                    player.whoAmI
+                );
+
+            if (textIdx >= 0 && textIdx < Main.maxProjectiles)
+            {
+                Main.projectile[textIdx].scale = 2.5f;
+            }
         }
         
         public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)

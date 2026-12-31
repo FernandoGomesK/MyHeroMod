@@ -3,11 +3,8 @@ using Microsoft.Xna.Framework;
 using MyHeroMod.content;
 using MyHeroMod.content.Buffs.Gearshift;
 using MyHeroMod.content.Buffs.OFA9;
-using MyHeroMod.content.Buffs.Overclock;
 using MyHeroMod.content.Projectiles;
-using MyHeroMod.content.Quirks.AllForOne;
-using MyHeroMod.content.Quirks.OFA8th;
-using MyHeroMod.content.Quirks.OFA9th;
+using MyHeroMod.content.Projectiles.DetroitSmash;
 using MyHeroMod.content.Quirks.OFA9th.Projectiles.DetroitSmash;
 using MyHeroMod.content.System;
 using Terraria;
@@ -15,24 +12,65 @@ using Terraria.ModLoader;
 
 namespace MyHeroMod.content.Quirks.OFA9th.Skills 
 {
-public class DetroitSmashSkill : QuirkBaseSkill
-{
-    public override string Name => "Detroit Smash";
-    public override string Description => "Propel air forward with a massive punch";
-    public override bool IsAccessibleWithBuff => true;
-    public override int AccessibleWithBuffId => ModContent.BuffType<FullDekuArmorBuff>();
-    public override string IconPath => "MyHeroMod/Assets/SkillIcons/OFA9th/DetroitSmashIcon";
+    public class DetroitSmashSkill : QuirkBaseSkill
+    {
+        public override string Name => "Detroit Smash";
 
-    public override int BaseCooldown => 900;
-    public override string Category => "OneForAll9th";
+        public override string GetDisplayName(Player player)
+        {
 
-    public override QuirkType RequiredQuirk => QuirkType.Quirkless;
-    public override QuirkStage RequiredStage => QuirkStage.Initial;
-    public override bool IsDefaultSkill => false;
+            var transPlayer = player.GetModPlayer<TransformationPlayer>();
+
+            if (transPlayer.HasActiveQuirk(QuirkType.OneForAll8th))
+            {
+                if (transPlayer.CurrentStage >= QuirkStage.Intermediate)
+                {
+                    return "Detroit Smashl";
+                }
+                return "Super Punch";
+            }
+            else
+            {
+                return "Detroit Smash";
+            }
+            
+        }
+        public override string Description => "if under 20%, Dash forwards and punch with all strenght, otherwise deal a high damage punch and push wind forward";
+        public override bool IsAccessibleWithBuff => true;
+        public override int AccessibleWithBuffId => ModContent.BuffType<FullDekuArmorBuff>();
+        public override string IconPath => "MyHeroMod/Assets/SkillIcons/OFA9th/DetroitSmashIcon";
+
+        public override int BaseCooldown => 900;
+        public override string Category
+        {
+            get
+            {
+                Player player = Main.LocalPlayer;
+                var transPlayer = player.GetModPlayer<TransformationPlayer>();
+
+                if (transPlayer.HasActiveQuirk(QuirkType.OneForAll8th))
+                {
+                    return "OneForAll8th";
+
+                }
+                else if (transPlayer.HasActiveQuirk(QuirkType.OneForAll9th))
+                {
+                    return "OneForAll9th";
+                }
+                else
+                {
+                    return "OneForAll8th";
+                }
+            }
+        }
+
+        public override QuirkType RequiredQuirk => QuirkType.Quirkless;
+        public override QuirkStage RequiredStage => QuirkStage.Initial;
+        public override bool IsDefaultSkill => false;
 
 
         public override bool CheckUnlock(TransformationPlayer player)
-        {   
+        {
             if (player.HasActiveQuirk(QuirkType.OneForAll9th) || player.HasActiveQuirk(QuirkType.OneForAll8th))
                 return true;
 
@@ -45,6 +83,7 @@ public class DetroitSmashSkill : QuirkBaseSkill
 
         public override void OnUse(Player player)
         {
+            var transPlayer = player.GetModPlayer<TransformationPlayer>();
             int type = ModContent.ProjectileType<ChargeDetroitProj>();
             if (player.ownedProjectileCounts[type] > 0)
                 return;
@@ -59,9 +98,22 @@ public class DetroitSmashSkill : QuirkBaseSkill
                 player.whoAmI
             );
 
-            int onomatopoeiaType = player.HasBuff(ModContent.BuffType<GearshiftBuff>())
-            ? ModContent.ProjectileType<GearDekuDetroitOnomatopoeia>()
-            : ModContent.ProjectileType<DekuDetroitOnomatopoeia>();
+            int onomatopoeiaType;
+            if (transPlayer.HasActiveQuirk(QuirkType.OneForAll9th))
+            {
+                onomatopoeiaType = player.HasBuff(ModContent.BuffType<GearshiftBuff>())
+                    ? ModContent.ProjectileType<GearDekuDetroitOnomatopoeia>()
+                    : ModContent.ProjectileType<DekuDetroitOnomatopoeia>();
+            }
+            else if (transPlayer.HasActiveQuirk(QuirkType.OneForAll8th))
+            {
+                onomatopoeiaType = ModContent.ProjectileType<AllMightDetroitOnomatopoeia>();
+            }
+            else
+            {
+
+                onomatopoeiaType = ModContent.ProjectileType<DekuDetroitOnomatopoeia>();
+            }
 
             int textIdx = Projectile.NewProjectile(
                 player.GetSource_FromThis(),

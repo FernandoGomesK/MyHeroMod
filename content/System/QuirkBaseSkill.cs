@@ -15,7 +15,7 @@ namespace MyHeroMod.content.System
         public virtual bool isOfaSkill => false;
 
         public override bool CheckNegation(Player player) =>
-            !player.HasBuff(ModContent.BuffType<QuirkErased>());
+            player.active && !player.dead && !player.HasBuff(ModContent.BuffType<QuirkErased>());
 
         public override bool CheckUnlock(TransformationPlayer player)
         {

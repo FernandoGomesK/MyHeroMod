@@ -1,10 +1,12 @@
-using Terraria;
-using Terraria.ModLoader;
-using Terraria.ID;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
-using Terraria.Audio;
+using MyHeroMod.content.System.MyHeroConfigFolder;
+using MyHeroMod.content.System.TileDestructionHelper;
 using System;
+using Terraria;
+using Terraria.Audio;
+using Terraria.ID;
+using Terraria.ModLoader;
 
 namespace MyHeroMod.content.Quirks.Explosion.Projectiles.ApShot
 {
@@ -80,6 +82,11 @@ namespace MyHeroMod.content.Quirks.Explosion.Projectiles.ApShot
             {
                 Vector2 speed = Main.rand.NextVector2Circular(8f, 8f);
                 Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, DustID.Ash, speed.X, speed.Y, 100, default, 2.5f);
+            }
+
+            if (ModContent.GetInstance<MyHeroServerConfig>().ExplosionDestroys)
+            {
+                TileDestructionHelper.DestroyTilesInRadius(Projectile.Center, radiusTiles: 3, killWalls: false);
             }
         }   
         public override void AI()

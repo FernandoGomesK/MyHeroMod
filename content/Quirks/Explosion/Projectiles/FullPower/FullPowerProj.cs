@@ -1,12 +1,14 @@
-using Terraria;
-using Terraria.ID;
-using Terraria.ModLoader;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
-using Terraria.Audio;
-using System;
-using Terraria.Graphics.CameraModifiers;
 using MyHeroMod.content.System;
+using MyHeroMod.content.System.MyHeroConfigFolder;
+using MyHeroMod.content.System.TileDestructionHelper;
+using System;
+using Terraria;
+using Terraria.Audio;
+using Terraria.Graphics.CameraModifiers;
+using Terraria.ID;
+using Terraria.ModLoader;
 
 namespace MyHeroMod.content.Quirks.Explosion.Projectiles.FullPower
 {
@@ -107,6 +109,11 @@ namespace MyHeroMod.content.Quirks.Explosion.Projectiles.FullPower
             Main.instance.CameraModifiers.Add(shake);
 
             ImpactFrameSystem.Trigger(Color.Orange, false, "MyHeroMod/Assets/Effects/BlankImpactImage", "MyHeroMod/Assets/Effects/BlankImpactImage");
+
+            if (ModContent.GetInstance<MyHeroServerConfig>().ExplosionDestroys)
+            {
+                TileDestructionHelper.DestroyTilesInRadius(Projectile.Center, radiusTiles: 6, killWalls: true);
+            }
         }   
     }
 }

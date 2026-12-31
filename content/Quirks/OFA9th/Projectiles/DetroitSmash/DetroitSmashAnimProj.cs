@@ -1,8 +1,11 @@
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
+using MyHeroMod.content.Quirks.Hardening.Projectiles;
+using MyHeroMod.content.Quirks.OFA9th.Projectiles.SmashTyphoon;
 using System;
 using Terraria;
 using Terraria.GameContent;
+using Terraria.Graphics.CameraModifiers;
 using Terraria.ID;
 using Terraria.ModLoader;
 
@@ -38,10 +41,49 @@ namespace MyHeroMod.content.Quirks.OFA9th.Projectiles.DetroitSmash
 
         public override void OnKill(int timeLeft)
         {
-            for (int i = 0; i < 10; i++)
+            if (Projectile.owner == Main.myPlayer && Projectile.ai[0] == 1f)
             {
-                Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, DustID.Cloud, Projectile.velocity.X * 0.2f, Projectile.velocity.Y * 0.2f, 100, default, 2.0f);
+                int idx = Projectile.NewProjectile(
+                    Projectile.GetSource_Death(),
+                    Projectile.Center,
+                    Projectile.velocity * 0.02f,
+                    ModContent.ProjectileType<SmashTyphoonProj>(),
+                    (int)(Projectile.damage * 0.5f),
+                    Projectile.knockBack,
+                    Projectile.owner
+                );
+
+                if (idx >= 0 && idx < Main.maxProjectiles)
+                {
+                    Projectile typhoon = Main.projectile[idx];
+                    Vector2 oldCenter = typhoon.Center;
+                    typhoon.scale = 6.0f;
+                    typhoon.width = (int)(30 * typhoon.scale);
+                    typhoon.height = (int)(30 * typhoon.scale);
+                    typhoon.Center = oldCenter;
+                }
+
+
+                Main.instance.CameraModifiers.Add(new PunchCameraModifier(
+                Projectile.Center,
+                Main.rand.NextVector2CircularEdge(1f, 1f),
+                8f,
+                15f,
+                20,
+                1000f,
+                "FullCowlingShake"
+            ));
             }
+
+            if (Main.netMode != NetmodeID.Server)
+            {
+                for (int i = 0; i < 10; i++)
+                {
+                    Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, DustID.Cloud, Projectile.velocity.X * 0.2f, Projectile.velocity.Y * 0.2f, 100, default, 2.0f);
+                }
+            }
+
+
         }
 
         public override void AI()

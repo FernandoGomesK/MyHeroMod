@@ -1,7 +1,7 @@
 using System.ComponentModel;
 using Terraria.ModLoader.Config;
 
-namespace MyHeroMod.content.System
+namespace MyHeroMod.content.System.MyHeroConfigFolder
 {
    public class MyHeroConfig : ModConfig
     {
@@ -21,7 +21,6 @@ namespace MyHeroMod.content.System
         [Slider] 
         public float ImpactFrameIntensity { get; set; } 
 
-        public bool DecayDestroys { get; set; }
-        
+
     }
 }

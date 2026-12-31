@@ -4,6 +4,7 @@ using Terraria;
 using Terraria.GameContent;
 using Terraria.ModLoader;
 using System;
+using MyHeroMod.content.System.MyHeroConfigFolder;
 
 namespace MyHeroMod.content.System
 {

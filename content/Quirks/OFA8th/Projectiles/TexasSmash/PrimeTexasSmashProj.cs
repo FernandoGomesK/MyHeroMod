@@ -12,12 +12,12 @@ namespace MyHeroMod.content.Quirks.OFA8th.Projectiles.TexasSmash
         
         public override void SetDefaults()
         {
-            Projectile.width = 50;
-            Projectile.height = 50;
+            Projectile.width = 32;
+            Projectile.height = 40;
             Projectile.aiStyle = 0;
             Projectile.friendly = true;
             Projectile.hostile = false;
-            Projectile.DamageType = DamageClass.Generic;
+            Projectile.DamageType = DamageClass.Melee;
             Projectile.penetrate = 2;
             Projectile.timeLeft = 60;
             Projectile.light = 0.5f;
@@ -36,37 +36,33 @@ namespace MyHeroMod.content.Quirks.OFA8th.Projectiles.TexasSmash
         {
             Projectile.rotation = Projectile.velocity.ToRotation();
 
-            if (Projectile.scale < 3.0f)
+            if (Projectile.scale < 6.0f)
             {
-                Projectile.scale += 0.05f;
+                Projectile.scale += 0.5f;
                 Vector2 oldCenter = Projectile.Center;
                 Projectile.width = (int)(50 * Projectile.scale);
                 Projectile.height = (int)(50 * Projectile.scale);
                 Projectile.Center = oldCenter;
             }
 
-            if (Main.rand.NextBool(2))
-            {
-                Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, DustID.Electric, Projectile.velocity.X * 0.2f, Projectile.velocity.Y * 0.2f, 100, default, 1.5f);
-            }
         }
 
         public override bool PreDraw(ref Color lightColor)
         {
-            // Pega a textura do projétil
+            
             Texture2D texture = ModContent.Request<Texture2D>(Texture).Value;
 
-            // Calcula o CENTRO da imagem (Largura / 2, Altura / 2)
+            
             Vector2 origin = texture.Size() / 2f;
 
-            // Desenha a imagem centralizada na posição do projétil
+            
             Main.EntitySpriteDraw(
                 texture,
-                Projectile.Center - Main.screenPosition, // Posição na tela
+                Projectile.Center - Main.screenPosition, 
                 null,
                 lightColor,
-                Projectile.rotation, // Rotação correta
-                origin,              // Pivô no centro!
+                Projectile.rotation, 
+                origin,             
                 Projectile.scale,
                 SpriteEffects.None,
                 0

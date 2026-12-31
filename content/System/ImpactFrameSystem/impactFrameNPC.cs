@@ -1,9 +1,9 @@
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
+using MyHeroMod.content.System.MyHeroConfigFolder;
 using Terraria;
 using Terraria.GameContent;
 using Terraria.ModLoader;
-using MyHeroMod.content.System;
 
 namespace MyHeroMod.content.System
 {

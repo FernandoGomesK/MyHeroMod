@@ -15,6 +15,7 @@ using Terraria.DataStructures;
 using Terraria.Graphics.CameraModifiers;
 using Terraria.ID;
 using Terraria.ModLoader;
+using MyHeroMod.content.Projectiles.DetroitSmash;
 
 
 namespace MyHeroMod.content.Quirks.OFA9th.Projectiles.DetroitSmash
@@ -58,12 +59,40 @@ namespace MyHeroMod.content.Quirks.OFA9th.Projectiles.DetroitSmash
         }
         public override void SpawnChargingDust(Player player)
         {
-            if (Main.rand.NextBool(2))
+            var transPlayer = player.GetModPlayer<TransformationPlayer>();
+
+            if (transPlayer.HasActiveQuirk(QuirkType.OneForAll8th))
             {
-                Dust d = Dust.NewDustDirect(player.position, player.width, player.height, DustID.Electric, 0, 0, 100, Color.Green, 0.5f);
-                d.noGravity = true;
-                d.velocity *= 0.5f;   
+                if (Main.netMode == NetmodeID.Server)
+                    return;
+
+                Vector2 backwardDir = -player.DirectionTo(Main.MouseWorld);
+
+
+                if (Main.rand.NextBool(2))
+                {
+                    Vector2 spread = backwardDir.RotatedByRandom(0.35f) * Main.rand.NextFloat(4f, 8f);
+                    Dust wind = Dust.NewDustDirect(player.position, player.width, player.height, DustID.Smoke, spread.X, spread.Y, 100, Color.White, 2.8f);
+                    wind.noGravity = true;
+                }
+
+
+                if (Main.rand.NextBool(3))
+                {
+                    Dust spark = Dust.NewDustDirect(player.position, player.width, player.height, DustID.GoldFlame, backwardDir.X * 2f, backwardDir.Y * 2f, 80, Color.Gold, 1.8f);
+                    spark.noGravity = true;
+                }
             }
+            else
+            {
+                if (Main.rand.NextBool(2))
+                {
+                    Dust d = Dust.NewDustDirect(player.position, player.width, player.height, DustID.Electric, 0, 0, 100, Color.Green, 0.5f);
+                    d.noGravity = true;
+                    d.velocity *= 0.5f;
+                }
+            }
+            
         }
 
         public override void OnTapRelease(Player player)
@@ -89,7 +118,14 @@ namespace MyHeroMod.content.Quirks.OFA9th.Projectiles.DetroitSmash
         }
         public static void TriggerDetroitSmash(Player player, Vector2 direction, float damageScale = 1f, bool singleTarget = false, NPC directTarget = null)
         {
+
+
             var ofaPlayer = player.GetModPlayer<OneForAll9thPlayer>();
+            var ofa8Player = player.GetModPlayer<OneForAll8thPlayer>();
+            var transPlayer = player.GetModPlayer<TransformationPlayer>();
+            bool canSpawnTyphoon = false;
+
+            
 
             bool hurtPlayer = false;
             int maxDamage = ofaPlayer.CalculateStageDamage(150, 400, 600, 1100, 2500);
@@ -125,7 +161,11 @@ namespace MyHeroMod.content.Quirks.OFA9th.Projectiles.DetroitSmash
                 attackName += " (Rush)";
 
             attackName += player.HasBuff(ModContent.BuffType<GearshiftBuff>()) ? ": Quintuple" : "!";
-            CombatText.NewText(player.getRect(), Color.LimeGreen, attackName);
+            if (transPlayer.HasActiveQuirk(QuirkType.OneForAll9th))
+            {
+                CombatText.NewText(player.getRect(), Color.LimeGreen, attackName);
+            }
+            
 
             float projSpeedModifier = ofaPlayer.percentage switch
             {
@@ -137,6 +177,15 @@ namespace MyHeroMod.content.Quirks.OFA9th.Projectiles.DetroitSmash
                 100 => 65f,
                 _ => 65f
             };
+
+            if (transPlayer.HasActiveQuirk(QuirkType.OneForAll8th))
+            {
+                canSpawnTyphoon = ofa8Player.form == 1 || ofa8Player.form == 2;
+            }
+            else if (transPlayer.HasActiveQuirk(QuirkType.OneForAll9th))
+            {
+                canSpawnTyphoon = ofaPlayer.percentage >= 45 || (ofaPlayer.percentage == 20 && usedFaJin);
+            }
 
             float finalProjSpeed = projSpeedModifier + (usedFaJin ? 20f : 0f);
             Vector2 velocity = direction * finalProjSpeed;
@@ -160,7 +209,8 @@ namespace MyHeroMod.content.Quirks.OFA9th.Projectiles.DetroitSmash
                     ModContent.ProjectileType<DetroitSmashAnimProj>(),
                     finalDamage,
                     2f,
-                    player.whoAmI
+                    player.whoAmI,
+                    ai0: canSpawnTyphoon ? 1f : 0f
                 );
 
                 if (singleTarget && projIndex >= 0 && projIndex < Main.maxProjectiles)
@@ -171,11 +221,29 @@ namespace MyHeroMod.content.Quirks.OFA9th.Projectiles.DetroitSmash
                 Projectile.NewProjectile(player.GetSource_FromThis(), baseSpawnLocation, velocity, ModContent.ProjectileType<PunchAttackProj>(), 0, 0f, player.whoAmI);
                 Projectile.NewProjectile(player.GetSource_FromThis(), baseSpawnLocation, effectVelocity, ModContent.ProjectileType<AirRingShotProj>(), 0, 0f, player.whoAmI);
                 SoundEngine.PlaySound(new SoundStyle("MyHeroMod/Assets/Sounds/smash2") with { Volume = 0.5f }, player.position);
+
+                
+                ofa8Player.DrainEmbers(0.15f);
             }
 
-            int onomatopoeiaType = player.HasBuff(ModContent.BuffType<GearshiftBuff>())
-            ? ModContent.ProjectileType<GearDekuDetroitSmashOnomatopoeia>()
-            : ModContent.ProjectileType<DekuDetroitSmashOnomatopoeia>();
+            
+            int onomatopoeiaType;
+
+            if (transPlayer.HasActiveQuirk(QuirkType.OneForAll9th))
+            {
+                onomatopoeiaType = player.HasBuff(ModContent.BuffType<GearshiftBuff>())
+                    ? ModContent.ProjectileType<GearDekuDetroitSmashOnomatopoeia>()
+                    : ModContent.ProjectileType<DekuDetroitSmashOnomatopoeia>();
+            }
+            else if (transPlayer.HasActiveQuirk(QuirkType.OneForAll8th))
+            {
+                onomatopoeiaType = ModContent.ProjectileType<AllMightDetroitSmashOnomatopoeia>();
+            }
+            else
+            {
+                
+                onomatopoeiaType = ModContent.ProjectileType<DekuDetroitSmashOnomatopoeia>();
+            }
 
             int textIdx = Projectile.NewProjectile(
                 player.GetSource_FromThis(),
@@ -189,12 +257,19 @@ namespace MyHeroMod.content.Quirks.OFA9th.Projectiles.DetroitSmash
 
             if (textIdx >= 0 && textIdx < Main.maxProjectiles)
             {
-                Main.projectile[textIdx].scale = 2.5f; 
+                Main.projectile[textIdx].scale = 2.5f;
             }
-            
+
             if (hurtPlayer)
             {
-                ofaPlayer.ApplyRecoilDamage(0.25f);
+                if (transPlayer.HasActiveQuirk(QuirkType.OneForAll8th))
+                {
+                    ofa8Player.ApplyRecoilDamage(0.15f);
+                }
+                else
+                {
+                    ofaPlayer.ApplyRecoilDamage(0.25f);
+                }
             }
 
             float shakeIntensity = singleTarget ? 7f : 10f;
