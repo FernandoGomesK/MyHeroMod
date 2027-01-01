@@ -1,22 +1,23 @@
-using Terraria;
-using Terraria.ModLoader;
-using Terraria.ID;
 using Microsoft.Xna.Framework;
-using Terraria.DataStructures;
-using MyHeroMod.content.Quirks.OFA8th.Projectiles.TexasSmash;
 using Microsoft.Xna.Framework.Graphics;
-using ReLogic.Content;
-using MyHeroMod.content.Quirks.Explosion.Projectiles.ApShot;
+using MyHeroMod.content.Items.QuirkItems.QuirkGenes;
+using MyHeroMod.content.Items.QuirkItems.QuirkSyringes;
+using MyHeroMod.content.Npcs.Bosses.AllForOne;
+using MyHeroMod.content.Npcs.Enemies.Nomu;
 using MyHeroMod.content.Quirks.Erasure.Projectiles;
+using MyHeroMod.content.Quirks.Explosion.Projectiles.ApShot;
 using MyHeroMod.content.Quirks.IceAndFireQuirks.Projectiles.IceShot;
 using MyHeroMod.content.Quirks.IceAndFireQuirks.Projectiles.JetBurn;
-using MyHeroMod.content.Npcs.Bosses.AllForOne;
-using Terraria.ModLoader.IO;
-using System.IO;
-using System;
-using MyHeroMod.content.Npcs.Enemies.Nomu;
-using MyHeroMod.content.Items.QuirkItems.QuirkGenes;
+using MyHeroMod.content.Quirks.OFA8th.Projectiles.TexasSmash;
 using MyHeroMod.content.Quirks.OFA9th.Projectiles.DelawareSmash;
+using ReLogic.Content;
+using System;
+using System.IO;
+using Terraria;
+using Terraria.DataStructures;
+using Terraria.ID;
+using Terraria.ModLoader;
+using Terraria.ModLoader.IO;
 
 namespace MyHeroMod.content.System
 {
@@ -222,78 +223,17 @@ namespace MyHeroMod.content.System
             }
         }
 
-        private static int GetSpecificGeneDrop(QuirkType npcQuirk)
+        private static int GetSpecificFactorDrop(QuirkType npcQuirk)
         {
-            switch (npcQuirk)
+            foreach (var item in ModContent.GetContent<SpecificQuirkFactor>())
             {
-                case QuirkType.Explosion:
-                    return ModContent.ItemType<OneForAll9thGene>();
-                case QuirkType.Quirkless:
-                    break;
-                case QuirkType.AllForOne:
-                    break;
-                case QuirkType.OneForAll9th:
-                    break;
-                case QuirkType.OneForAll8th:
-                    break;
-                case QuirkType.Engine:
-                    break;
-                case QuirkType.HellFlames:
-                    break;
-                case QuirkType.Blueflame:
-                    break;
-                case QuirkType.HalfColdHalfHot:
-                    break;
-                case QuirkType.Float:
-                    break;
-                case QuirkType.Flight:
-                    break;
-                case QuirkType.Gearshift:
-                    break;
-                case QuirkType.FaJin:
-                    break;
-                case QuirkType.SmokeScreen:
-                    break;
-                case QuirkType.DangerSense:
-                    break;
-                case QuirkType.BlackWhip:
-                    break;
-                case QuirkType.Tape:
-                    break;
-                case QuirkType.Overclock:
-                    break;
-                case QuirkType.Erasure:
-                    break;
-                case QuirkType.SuperRegeneration:
-                    break;
-                case QuirkType.SlideAndGlide:
-                    break;
-                case QuirkType.Decay:
-                    break;
-                case QuirkType.Rivet:
-                    break;
-                case QuirkType.SpringLikeLimbs:
-                    break;
-                case QuirkType.Rabbit:
-                    break;
-                case QuirkType.DarkShadow:
-                    break;
-                case QuirkType.Overhaul:
-                    break;
-                case QuirkType.ZeroGravity:
-                    break;
-                case QuirkType.FierceWings:
-                    break;
-                case QuirkType.OpticBlast:
-                    break;
-                case QuirkType.Hardening:
-                    break;
-                default:
-                    return ModContent.ItemType<Items.QuirkGene>();
+                if (item.TargetQuirk == npcQuirk)
+                    return item.Type;
             }
-            return ModContent.ItemType<Items.QuirkGene>();
+
+            return ModContent.ItemType<Items.QuirkFactor>();
         }
-       
+
         public override void OnKill(NPC npc)
         {
             if (Main.netMode == NetmodeID.MultiplayerClient) return;
@@ -301,9 +241,9 @@ namespace MyHeroMod.content.System
             if (HasQuirk && Main.rand.NextBool(2))
             {
                 
-                int geneToDrop = GetSpecificGeneDrop(this.AssignedQuirk); 
+                int factorToDrop = GetSpecificFactorDrop(this.AssignedQuirk); 
         
-                Item.NewItem(npc.GetSource_Loot(), npc.getRect(), geneToDrop);
+                Item.NewItem(npc.GetSource_Loot(), npc.getRect(), factorToDrop);
             }
         }
 

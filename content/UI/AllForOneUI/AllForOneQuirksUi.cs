@@ -120,14 +120,39 @@ namespace MyHeroMod.content.UI.AllForOneUI
                 extractButton.OnLeftClick += (evt, elem) => {
                     SoundEngine.PlaySound(SoundID.NPCDeath11); 
                     
-                    afoPlayer.InternalQuirks.Remove(quirk); 
-                    
+                    afoPlayer.InternalQuirks.Remove(quirk);
+
                     int essenceItemType = quirk switch
                     {
-                    
-                        QuirkType.OneForAll9th => ModContent.ItemType<OneForAll9thEssence>(),
+                        QuirkType.BlackWhip => ModContent.ItemType<BlackwhipEssence>(),
+                        QuirkType.Blueflame => ModContent.ItemType<BlueflameEssence>(),
+                        QuirkType.DangerSense => ModContent.ItemType<DangersenseEssence>(),
+                        QuirkType.DarkShadow => ModContent.ItemType<DarkshadowEssence>(),
+                        QuirkType.Decay => ModContent.ItemType<DecayEssence>(),
+                        QuirkType.Engine => ModContent.ItemType<EngineEssence>(),
+                        QuirkType.Erasure => ModContent.ItemType<ErasureEssence>(),
                         QuirkType.Explosion => ModContent.ItemType<ExplosionEssence>(),
-                        _ => ItemID.None 
+                        QuirkType.FaJin => ModContent.ItemType<FajinEssence>(),
+                        QuirkType.FierceWings => ModContent.ItemType<FierceWingsEssence>(),
+                        QuirkType.Flight => ModContent.ItemType<FlightEssence>(),
+                        QuirkType.Float => ModContent.ItemType<FloatEssence>(),
+                        QuirkType.Rewind => ModContent.ItemType<RewindEssence>(),
+                        QuirkType.OneForAll8th => ModContent.ItemType<OneForAll8thEssence>(),
+                        QuirkType.OneForAll9th => ModContent.ItemType<OneForAll9thEssence>(),
+                        QuirkType.OpticBlast => ModContent.ItemType<OpticBlastEssence>(),
+                        QuirkType.Overclock => ModContent.ItemType<OverclockEssence>(),
+                        QuirkType.Overhaul => ModContent.ItemType<OverhaulEssence>(),
+                        QuirkType.Rabbit => ModContent.ItemType<RabbitEssence>(),
+                        QuirkType.Rivet => ModContent.ItemType<RivetEssence>(),
+                        QuirkType.SlideAndGlide => ModContent.ItemType<SlideNGlideEssence>(),
+                        QuirkType.SpringLikeLimbs => ModContent.ItemType<SpringLikeEssence>(),
+                        QuirkType.SuperRegeneration => ModContent.ItemType<SuperRegenEssence>(),
+                        QuirkType.Tape => ModContent.ItemType<TapeEssence>(),
+                        QuirkType.ZeroGravity => ModContent.ItemType<ZeroGravityEssence>(),
+                        QuirkType.Gearshift => ModContent.ItemType<GearshiftEssence>(),
+                        QuirkType.HalfColdHalfHot => ModContent.ItemType<HCHHEssence>(),
+                        QuirkType.HellFlames => ModContent.ItemType<HellflameEssence>(),
+                        _ => ItemID.None
                     };
 
                     if (essenceItemType != ItemID.None)

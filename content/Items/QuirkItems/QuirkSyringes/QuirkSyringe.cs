@@ -41,7 +41,7 @@ namespace MyHeroMod.content.Items.QuirkItems.QuirkSyringes
         public override void AddRecipes()
 {
     CreateRecipe()
-        .AddIngredient(ModContent.ItemType<QuirkGene>(), 1) 
+        .AddIngredient(ModContent.ItemType<QuirkFactor>(), 1) 
         .AddIngredient(ModContent.ItemType<EmptySyringe>(), 1) 
         .AddTile(TileID.WorkBenches)         
         .Register();                         

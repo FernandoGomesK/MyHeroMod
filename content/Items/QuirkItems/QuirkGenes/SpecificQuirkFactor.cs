@@ -1,19 +1,15 @@
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
-using Microsoft.Xna.Framework;
-using Terraria.DataStructures;
-using MyHeroMod.content;
+using MyHeroMod.content.System; 
 
-namespace MyHeroMod.content.Items
+namespace MyHeroMod.content.Items.QuirkItems.QuirkSyringes
 {
-    public class QuirkGene : ModItem
+    [LegacyName("SpecificQuirkGene")]
+    public abstract class SpecificQuirkFactor : ModItem
     {
-        public override void SetStaticDefaults()
-        {
-            
-
-        }
+        
+        public abstract QuirkType TargetQuirk { get; }
 
         public override void SetDefaults()
         {
@@ -23,5 +19,9 @@ namespace MyHeroMod.content.Items
             Item.rare = ItemRarityID.Blue;
             Item.value = Item.sellPrice(silver: 50);
         }
+
+       
+
+        
     }
 }

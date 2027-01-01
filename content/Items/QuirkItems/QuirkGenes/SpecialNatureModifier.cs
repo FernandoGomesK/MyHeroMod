@@ -10,7 +10,8 @@ using MyHeroMod.content.UI;
 
 namespace MyHeroMod.content.Items.QuirkItems.QuirkGenes
 {
-    public class SpecialBodyModificatorGene : ModItem
+    [LegacyName("SpecialBodyModificatorGene")]
+    public class SpecialNatureModifier : ModItem
     {
         public override void SetStaticDefaults()
         {
@@ -30,19 +31,19 @@ namespace MyHeroMod.content.Items.QuirkItems.QuirkGenes
             
         }
 
-         public override bool CanUseItem(Player player)
+        public override bool CanUseItem(Player player)
         {
             if (UISystem.IsUiOpen())
-            {
                 return false;
-            }
-            return true;
+
+            var transPlayer = player.GetModPlayer<TransformationPlayer>();
+            return transPlayer.Nature == NatureType.ResistantBody || transPlayer.Nature == NatureType.HigherBrainPower;
         }
 
 
 
-    
-        
+
+
 
         public override bool? UseItem(Player player)
         {
@@ -50,7 +51,7 @@ namespace MyHeroMod.content.Items.QuirkItems.QuirkGenes
             {
                 var transPlayer = player.GetModPlayer<TransformationPlayer>();
                
-                if (transPlayer.Nature == NatureType.ResistantBody)
+                if (transPlayer.Nature == NatureType.ResistantBody || transPlayer.Nature == NatureType.HigherBrainPower)
                 {
                     transPlayer.Nature = NatureType.PerfectVessel;
                 }

@@ -35,7 +35,7 @@ namespace MyHeroMod.content.Items
         public override void AddRecipes()
         {
             CreateRecipe()
-            .AddIngredient(ModContent.ItemType<Items.QuirkGene>(), 32) 
+            .AddIngredient(ModContent.ItemType<Items.QuirkFactor>(), 32) 
             
             .AddTile(TileID.WorkBenches)         
             .Register();                         

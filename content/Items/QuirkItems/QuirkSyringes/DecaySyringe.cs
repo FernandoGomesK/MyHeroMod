@@ -6,6 +6,6 @@ namespace MyHeroMod.content.Items.QuirkItems.QuirkSyringes
     public class DecaySyringe : SpecificQuirkSyringe
     {
         public override QuirkType TargetQuirk => QuirkType.Decay;
-        public override int RequiredGeneType => ModContent.ItemType<DecayGene>();
+        public override int RequiredGeneType => ModContent.ItemType<DecayFactor>();
     }
 }

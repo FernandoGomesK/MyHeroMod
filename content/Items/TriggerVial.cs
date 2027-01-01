@@ -30,7 +30,7 @@ namespace MyHeroMod.content.Items
             CreateRecipe()
             .AddIngredient(ItemID.BottledWater, 1)
             .AddIngredient(ItemID.Deathweed, 1)
-            .AddIngredient(ModContent.ItemType<Items.QuirkGene>(), 3) 
+            .AddIngredient(ModContent.ItemType<Items.QuirkFactor>(), 3) 
             .AddIngredient(ItemID.GlowingMushroom, 3)
             .AddTile(TileID.Bottles) 
             .Register();

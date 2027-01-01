@@ -890,6 +890,46 @@ Items: {
 		// DisplayName: Rewind Drug
 		// Tooltip: ""
 	}
+
+	NatureActivator: {
+		// DisplayName: Nature Activator
+		// Tooltip: ""
+	}
+
+	HCHHEssence: {
+		// DisplayName: H C H H Essence
+		// Tooltip: ""
+	}
+
+	RewindEssence: {
+		// DisplayName: Rewind Essence
+		// Tooltip: ""
+	}
+
+	DecayFactor: {
+		// DisplayName: Decay Factor
+		// Tooltip: ""
+	}
+
+	ExplosionFactor: {
+		// DisplayName: Explosion Factor
+		// Tooltip: ""
+	}
+
+	OneForAll8thFactor: {
+		// DisplayName: One For All8th Factor
+		// Tooltip: ""
+	}
+
+	OneForAll9thFactor: {
+		// DisplayName: One For All9th Factor
+		// Tooltip: ""
+	}
+
+	SpecialNatureModifier: {
+		// DisplayName: Special Nature Modifier
+		// Tooltip: ""
+	}
 }
 
 Buffs: {

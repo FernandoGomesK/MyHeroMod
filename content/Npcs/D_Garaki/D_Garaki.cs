@@ -60,7 +60,7 @@ namespace MyHeroMod.content.Npcs.D_Garaki
                 
                 var transPlayer = player.GetModPlayer<TransformationPlayer>();
                 
-                if (player.HasItem(ModContent.ItemType<QuirkGene>()) || 
+                if (player.HasItem(ModContent.ItemType<QuirkFactor>()) || 
                     player.HasItem(ModContent.ItemType<QuirkSyringe>()) || 
                     transPlayer.ActiveQuirks.Count > 0)
                 {
@@ -161,7 +161,7 @@ namespace MyHeroMod.content.Npcs.D_Garaki
             var npcShop = new NPCShop(Type, "QuirkShop");
             
             npcShop.Add(ModContent.ItemType<QuirkSyringe>());
-            npcShop.Add(ModContent.ItemType<QuirkGene>());
+            npcShop.Add(ModContent.ItemType<QuirkFactor>());
             npcShop.Add(ModContent.ItemType<QuirkRemover>());
             npcShop.Add(ModContent.ItemType<NatureActivator>());
             npcShop.Add(ModContent.ItemType<SummonHim>());
