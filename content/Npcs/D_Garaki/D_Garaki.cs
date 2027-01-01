@@ -163,6 +163,7 @@ namespace MyHeroMod.content.Npcs.D_Garaki
             npcShop.Add(ModContent.ItemType<QuirkSyringe>());
             npcShop.Add(ModContent.ItemType<QuirkFactor>());
             npcShop.Add(ModContent.ItemType<QuirkRemover>());
+            npcShop.Add(ModContent.ItemType<RewindDrug>());
             npcShop.Add(ModContent.ItemType<NatureActivator>());
             npcShop.Add(ModContent.ItemType<SummonHim>());
             

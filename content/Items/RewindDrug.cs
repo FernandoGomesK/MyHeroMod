@@ -17,7 +17,7 @@ namespace MyHeroMod.content.Items
         {
             Item.width = 10;
             Item.height = 26;
-            Item.value = Item.buyPrice(silver: 50); 
+            Item.value = Item.buyPrice(gold: 60);
             Item.maxStack = 30; 
             Item.rare = ItemRarityID.Green; 
             Item.useAnimation = 15;
