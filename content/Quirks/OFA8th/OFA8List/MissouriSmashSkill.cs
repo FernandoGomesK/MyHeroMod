@@ -36,7 +36,7 @@ public class MissouriSmashSkill : QuirkBaseSkill
 
     }
     public override string Description => "Dash a short Distance and deliver a close ranged smash";
-    public override string IconPath => "MyHeroMod/Assets/SkillIcons/Overclock/OverclockStrikeIcon";
+    public override string IconPath => "MyHeroMod/Assets/SkillIcons/OFA8th/TexasSmashIcon";
     public override string Category => "OneForAll8th";
 
     public override int BaseCooldown => 120;

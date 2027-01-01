@@ -8,7 +8,7 @@ using MyHeroMod.content.UI;
 
 namespace MyHeroMod.content.Items
 {
-    public class GeneActivator : ModItem
+    public class NatureActivator : ModItem
     {
         public override void SetStaticDefaults()
         {
